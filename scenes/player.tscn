@@ -6,65 +6,47 @@
 [ext_resource type="Texture2D" uid="uid://c6gflrov5rcop" path="res://assets/sprites/right3.png" id="4_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://b8j0smdlhe7xi" path="res://assets/sprites/right4.png" id="5_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://cq6rxxsgi477s" path="res://assets/sprites/right5.png" id="6_d2wvv"]
-[ext_resource type="Texture2D" uid="uid://bpimr44g2p54q" path="res://assets/sprites/right6.png" id="7_3v2ag"]
-[ext_resource type="Texture2D" uid="uid://ew7yqbmtkth6" path="res://assets/sprites/left6.png" id="7_fjrip"]
-[ext_resource type="Texture2D" uid="uid://ch7fbwhprqdik" path="res://assets/sprites/left5.png" id="7_smehm"]
 
-[ext_resource type="Texture2D" path="res://assets/objects/light.png" id="light_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/left1.png" id="left1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/left2.png" id="left2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/left3.png" id="left3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/left4.png" id="left4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/left5.png" id="left5"]
+
+[ext_resource type="Texture2D" path="res://assets/lighting/flashlight_beam.png" id="light_tex"]
 [ext_resource type="FontFile" path="res://assets/Born2bSportyV2.ttf" id="font"]
 
 [ext_resource type="Texture2D" path="res://assets/objects/shadow.png" id="shadow"]
+[ext_resource type="Texture2D" path="res://assets/objects/flashlight_held.png" id="held"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_f1ej7"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_fjrip")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_smehm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_ur7pv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_y4r1p")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_d2wvv")
-}],
+"frames": [{"duration": 1.0, "texture": ExtResource("2_fjrip")}, {"duration": 1.0, "texture": ExtResource("3_smehm")}, {"duration": 1.0, "texture": ExtResource("4_ur7pv")}, {"duration": 1.0, "texture": ExtResource("5_y4r1p")}],
 "loop": true,
-"name": &"walk",
-"speed": 6.0
+"name": &"walk_right",
+"speed": 7.5
 }, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_smehm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_d2wvv")
-}],
+"frames": [{"duration": 1.0, "texture": ExtResource("6_d2wvv")}],
 "loop": true,
-"name": &"walk_s",
-"speed": 4.0
+"name": &"idle_right",
+"speed": 1.0
 }, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_fjrip")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_3v2ag")
-}],
+"frames": [{"duration": 1.0, "texture": ExtResource("left1")}, {"duration": 1.0, "texture": ExtResource("left2")}, {"duration": 1.0, "texture": ExtResource("left3")}, {"duration": 1.0, "texture": ExtResource("left4")}],
 "loop": true,
-"name": &"walk_w",
-"speed": 4.0
+"name": &"walk_left",
+"speed": 7.5
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("left5")}],
+"loop": true,
+"name": &"idle_left",
+"speed": 1.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="feet"]
 radius = 19.0
 height = 42.0
 
-[node name="player" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D" groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_g2els")
 
@@ -77,7 +59,13 @@ texture_filter = 2
 position = Vector2(0, -150)
 scale = Vector2(0.36, 0.36)
 sprite_frames = SubResource("SpriteFrames_f1ej7")
-animation = &"walk"
+animation = &"idle_right"
+
+[node name="Flashlight" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(40, -148)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("held")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = 1.5707963
@@ -86,29 +74,36 @@ shape = SubResource("feet")
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(0, -135)
 visible = false
-energy = 1.35
+energy = 2.15
+color = Color(0.94, 0.96, 0.88, 1)
 texture = ExtResource("light_tex")
-texture_scale = 4.8
+texture_scale = 1.08
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, -260)
-zoom = Vector2(1.12, 1.12)
+position = Vector2(65, -260)
+zoom = Vector2(1.15, 1.15)
 limit_left = -960
 limit_top = -540
 limit_right = 960
 limit_bottom = 540
 position_smoothing_enabled = true
-position_smoothing_speed = 5.0
+position_smoothing_speed = 4.6
+limit_smoothed = true
+process_callback = 0
 
-[node name="InteractLabel" type="Label" parent="."]
-offset_left = -120.0
-offset_top = -345.0
-offset_right = 120.0
-offset_bottom = -305.0
+[node name="Prompt" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="InteractLabel" type="Label" parent="Prompt"]
+visible = false
+mouse_filter = 2
+offset_right = 400.0
+offset_bottom = 54.0
 horizontal_alignment = 1
+vertical_alignment = 1
 theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 30
-theme_override_colors/font_outline_color = Color(0.05,0.05,0.05,1)
-theme_override_constants/outline_size = 5
-text = "[E]"
-light_mask = 0
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_constants/outline_size = 6
+text = "[E] Inspect"

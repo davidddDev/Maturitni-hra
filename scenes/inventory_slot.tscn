@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StyleBoxFlat" id="slot"]
+bg_color = Color(0.075, 0.075, 0.07, 0.87)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.43, 0.38, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[node name="Slot" type="Panel"]
+custom_minimum_size = Vector2(100, 100)
+theme_override_styles/panel = SubResource("slot")
+
+[node name="Icon" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 8.0
+offset_right = -15.0
+offset_bottom = -15.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+

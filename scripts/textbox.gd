@@ -17,7 +17,7 @@ enum State {
 
 var current_state := State.READY
 var tween: Tween
-var text_speed := 0.05
+var text_speed := 0.04
 var text_queue: Array[String] = []
 var current_text := ""
 

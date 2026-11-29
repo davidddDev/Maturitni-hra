@@ -4,12 +4,18 @@
 [ext_resource type="FontFile" path="res://assets/Born2bSportyV2.ttf" id="1_u5sy4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
-bg_color = Color(0.004024883, 0.004024883, 0.004024883, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.72, 0.70, 0.65, 1)
+bg_color = Color(0.02, 0.02, 0.02, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.66, 0.63, 0.56, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 5
 
 [sub_resource type="FontVariation" id="FontVariation_gee14"]
 base_font = ExtResource("1_u5sy4")
@@ -27,14 +33,14 @@ custom_minimum_size = Vector2(1, 1)
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 144.0
-offset_top = 80.0
-offset_right = -116.0
-offset_bottom = 340.0
+offset_top = 65.0
+offset_right = -144.0
+offset_bottom = 255.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="Panel" type="Panel" parent="TextboxContainer" unique_id=665826899]
 layout_mode = 2
@@ -42,10 +48,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 
 [node name="MarginContainer" type="MarginContainer" parent="TextboxContainer" unique_id=910584834]
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
 
 [node name="HBoxContainer" type="HBoxContainer" parent="TextboxContainer/MarginContainer" unique_id=1239687334]
 layout_mode = 2
@@ -54,7 +60,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = SubResource("FontVariation_gee14")
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 38
 text = "*"
 
 [node name="Label" type="Label" parent="TextboxContainer/MarginContainer/HBoxContainer" unique_id=1167429377]
@@ -63,8 +69,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_fonts/font = SubResource("FontVariation_0tnpc")
-theme_override_font_sizes/font_size = 54
-text = "Placeholder text! The quick brown fox jumps over "
+theme_override_font_sizes/font_size = 42
+text = ""
 autowrap_mode = 3
 clip_text = false
 
@@ -72,5 +78,5 @@ clip_text = false
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_u5sy4")
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 30
 text = "v"

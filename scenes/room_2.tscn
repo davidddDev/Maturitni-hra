@@ -1,46 +1,66 @@
 [gd_scene format=3 uid="uid://mvof7r2wqbgg"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/corridor.jpg" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/room_2.jpg" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/floor.png" id="floor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox"]
 [ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory"]
-[ext_resource type="Texture2D" path="res://assets/objects/light.png" id="light"]
-[ext_resource type="Texture2D" path="res://assets/objects/ceiling_lamp.png" id="lamp"]
-[ext_resource type="Texture2D" path="res://assets/objects/apartment_door.png" id="door_tex"]
+[ext_resource type="Texture2D" path="res://assets/lighting/ceiling_spread.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/objects/ceiling_fixture.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/objects/panel_door.png" id="door_tex"]
 [ext_resource type="Script" path="res://scripts/door.gd" id="door"]
 [ext_resource type="Script" path="res://scripts/inspect.gd" id="inspect"]
 [ext_resource type="Script" path="res://scripts/pickup.gd" id="pickup"]
 [ext_resource type="Script" path="res://scripts/flicker.gd" id="flicker"]
 [ext_resource type="FontFile" path="res://assets/Born2bSportyV2.ttf" id="font"]
-[ext_resource type="Texture2D" path="res://assets/objects/low_cabinet.png" id="cab"]
+[ext_resource type="Texture2D" path="res://assets/objects/wood_cabinet.png" id="cab"]
 [ext_resource type="Texture2D" path="res://assets/objects/radiator.png" id="rad"]
 [ext_resource type="Texture2D" path="res://assets/objects/maintenance_key.png" id="key"]
+[ext_resource type="Texture2D" path="res://assets/objects/notice_board.png" id="board"]
+[ext_resource type="Texture2D" path="res://assets/ui/wood_sign.png" id="wood_sign"]
+[ext_resource type="Texture2D" path="res://assets/lighting/lamp_tube.png" id="tube"]
+[sub_resource type="CanvasItemMaterial" id="tube_material"]
+light_mode = 1
 [sub_resource type="RectangleShape2D" id="horizontal"]
 size = Vector2(1920, 32)
 [sub_resource type="RectangleShape2D" id="vertical"]
-size = Vector2(32, 400)
+size = Vector2(32, 420)
 [sub_resource type="RectangleShape2D" id="interaction"]
 size = Vector2(190, 155)
 [sub_resource type="RectangleShape2D" id="furniture"]
 size = Vector2(210, 42)
 [sub_resource type="RectangleShape2D" id="footprint_Cabinet"]
-size = Vector2(210, 42)
+size = Vector2(232, 76)
 [node name="Corridor" type="Node2D"]
 [node name="Background" type="Sprite2D" parent="."]
+z_index = -2
 texture = ExtResource("bg")
+position = Vector2(0, -170)
+scale = Vector2(1, 0.91133)
+region_enabled = true
+region_rect = Rect2(0, 46, 1920, 812)
+modulate = Color(1.40, 1.44, 1.37, 1)
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, 370)
+scale = Vector2(1, 2.83333)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 120)
+modulate = Color(1.05, 1.06, 1.03, 1)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.32, 0.33, 0.30, 1)
+color = Color(0.075, 0.080, 0.085, 1)
 [node name="Bounds" type="StaticBody2D" parent="."]
 [node name="Back" type="CollisionShape2D" parent="Bounds"]
 position = Vector2(0, 190)
 shape = SubResource("horizontal")
 [node name="Front" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(0, 515)
+position = Vector2(0, 560)
 shape = SubResource("horizontal")
 [node name="Left" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(-922, 350)
+position = Vector2(-936, 360)
 shape = SubResource("vertical")
 [node name="Right" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(922, 350)
+position = Vector2(936, 360)
 shape = SubResource("vertical")
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -54,20 +74,31 @@ position = Vector2(-550, -360)
 [node name="Sprite2D" type="Sprite2D" parent="LampLeft"]
 texture = ExtResource("lamp")
 [node name="Light" type="PointLight2D" parent="LampLeft"]
-position = Vector2(0, 210)
+position = Vector2(0, 480)
 texture = ExtResource("light")
-texture_scale = 5.8
-energy = 1.15
+texture_scale = 1.0
+energy = 1.65
+color = Color(0.97, 0.93, 0.79, 1)
+[node name="TubeGlow" type="Sprite2D" parent="LampLeft/Light"]
+material = SubResource("tube_material")
+position = Vector2(0, -480)
+texture = ExtResource("tube")
 [node name="LampRight" type="Node2D" parent="."]
 position = Vector2(550, -360)
 [node name="Sprite2D" type="Sprite2D" parent="LampRight"]
 texture = ExtResource("lamp")
 [node name="Light" type="PointLight2D" parent="LampRight"]
-position = Vector2(0, 210)
+position = Vector2(0, 480)
 texture = ExtResource("light")
-texture_scale = 5.8
-energy = 1.15
+texture_scale = 1.0
+energy = 1.65
+color = Color(0.97, 0.93, 0.79, 1)
 script = ExtResource("flicker")
+react_to_player = true
+[node name="TubeGlow" type="Sprite2D" parent="LampRight/Light"]
+material = SubResource("tube_material")
+position = Vector2(0, -480)
+texture = ExtResource("tube")
 [node name="ApartmentDoor" type="Node2D" parent="World"]
 position = Vector2(-700, 205)
 script = ExtResource("door")
@@ -94,14 +125,22 @@ texture = ExtResource("door_tex")
 position = Vector2(0, 64)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ExitDoor/Area2D"]
 shape = SubResource("interaction")
+[node name="MaintenanceBoard" type="Sprite2D" parent="."]
+position = Vector2(700, -280)
+texture = ExtResource("wood_sign")
+
 [node name="MaintenanceSign" type="Label" parent="."]
-offset_left = 550.0
-offset_top = -300.0
-offset_right = 850.0
-offset_bottom = -255.0
+offset_left = 520.0
+offset_top = -318.0
+offset_right = 880.0
+offset_bottom = -238.0
 horizontal_alignment = 1
+vertical_alignment = 1
 theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.96, 0.94, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.08, 0.05, 1)
+theme_override_constants/outline_size = 6
 text = "MAINTENANCE"
 [node name="Cabinet" type="Node2D" parent="World"]
 position = Vector2(-130, 250)
@@ -125,4 +164,44 @@ position = Vector2(0, -110)
 texture = ExtResource("rad")
 [node name="Solid" type="StaticBody2D" parent="World/Cabinet"]
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cabinet/Solid"]
+position = Vector2(0, -20)
 shape = SubResource("footprint_Cabinet")
+[node name="NoticeBoard" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-130, -160)
+texture = ExtResource("board")
+
+[node name="FloorNumber" type="Label" parent="."]
+z_index = -1
+offset_left = 140.0
+offset_top = -290.0
+offset_right = 250.0
+offset_bottom = -162.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 94
+theme_override_colors/font_color = Color(0.40, 0.38, 0.30, 0.7)
+text = "1"
+
+[node name="NoticePaper" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(70, -40)
+rotation = -0.035
+color = Color(0.48, 0.46, 0.37, 1)
+polygon = PackedVector2Array(-39, -55, 40, -54, 40, 45, 22, 55, -38, 54)
+
+[node name="NoticeHeading" type="Label" parent="NoticePaper"]
+offset_left = -34.0
+offset_top = -48.0
+offset_right = 35.0
+offset_bottom = -24.0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.19, 0.17, 0.14, 1)
+text = "NOTICE"
+
+[node name="NoticeLines" type="Line2D" parent="NoticePaper"]
+points = PackedVector2Array(-28, -17, 28, -17, 28, -15, -28, -15, -28, -5, 26, -5, 26, -3, -28, -3, -28, 7, 19, 7, 19, 9, -28, 9, -28, 19, 26, 19)
+width = 1.5
+default_color = Color(0.23, 0.21, 0.17, 0.6)

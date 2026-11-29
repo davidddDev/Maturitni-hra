@@ -3,44 +3,56 @@ extends CharacterBody2D
 @export var speed := 245.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var light: PointLight2D = $PointLight2D
-@onready var interact_label: Label = $InteractLabel
+@onready var flashlight: Sprite2D = $Flashlight
+@onready var interact_label: Label = $Prompt/InteractLabel
+@onready var camera: Camera2D = $Camera2D
 var target
+var facing := 1.0
 
 func _ready() -> void:
 	if GameState.spawn_pending:
 		global_position = GameState.spawn_position
 		GameState.spawn_pending = false
-	light.visible = GameState.flashlight_on
-	interact_label.hide()
-	$Camera2D.reset_smoothing()
+	reset_physics_interpolation()
+	animated_sprite.play("idle_right")
+	update_flashlight()
+	camera.reset_smoothing()
 
 func _physics_process(delta: float) -> void:
-	var direction := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down")).normalized()
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dialogue_open():
 		direction = Vector2.ZERO
-	var desired := Vector2(direction.x * speed, direction.y * speed * 0.60)
-	velocity = velocity.move_toward(desired, 1700.0 * delta)
-	if dialogue_open():
 		velocity = Vector2.ZERO
-	if direction != Vector2.ZERO:
-		if abs(direction.y) > abs(direction.x):
-			animated_sprite.flip_h = false
-			animated_sprite.play("walk_s" if direction.y > 0 else "walk_w")
-		else:
-			animated_sprite.flip_h = direction.x < 0
-			animated_sprite.play("walk")
-	else:
-		animated_sprite.pause()
+	var desired := Vector2(direction.x * speed, direction.y * speed * 0.60)
+	velocity = velocity.move_toward(desired, 2400.0 * delta)
+	if direction.x != 0.0:
+		facing = signf(direction.x)
 	move_and_slide()
+	camera.position.x = facing * 65.0
+	var moving := get_real_velocity().length() > 12.0
+	var side := "left" if facing < 0.0 else "right"
+	var next_animation := StringName(("walk_" if moving else "idle_") + side)
+	if animated_sprite.animation != next_animation:
+		animated_sprite.play(next_animation)
+	animated_sprite.speed_scale = 1.0 if not moving else clampf(get_real_velocity().length() / speed, 0.65, 1.0)
+	update_flashlight()
+
+func update_flashlight() -> void:
+	light.visible = GameState.flashlight_on
+	flashlight.visible = GameState.flashlight_on
+	flashlight.flip_h = facing < 0.0
+	flashlight.position = Vector2(35.0 * facing, -145.0)
+	light.rotation = 0.0 if facing > 0.0 else PI
+	light.position = flashlight.position + Vector2((25.0 + 512.0 * light.texture_scale) * facing, 0.0)
 
 func dialogue_open() -> bool:
 	var textbox = get_tree().get_first_node_in_group("textbox")
 	return is_instance_valid(textbox) and textbox.is_busy()
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("light"):
+	if Input.is_action_just_pressed("light") and not dialogue_open():
 		GameState.flashlight_on = not GameState.flashlight_on
-		light.visible = GameState.flashlight_on
+		update_flashlight()
 	if dialogue_open():
 		interact_label.hide()
 		return
@@ -54,6 +66,8 @@ func _process(_delta: float) -> void:
 				target = object
 	if is_instance_valid(target):
 		interact_label.text = target.get_prompt()
+		var screen_position := get_global_transform_with_canvas() * Vector2(0, -350)
+		interact_label.position = screen_position - interact_label.size * 0.5
 		interact_label.show()
 		if Input.is_action_just_pressed("interact"):
 			target.interact(self)
