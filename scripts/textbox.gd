@@ -2,12 +2,7 @@ extends CanvasLayer
 
 signal textbox_finished
 
-var START_TEXTS: Array[String] = [
-	"Press SPACE to move onto another text.",
-	"Press WASD to move.",
-	"Press F to turn on a flashlight.",
-	"Press E to interact."
-]
+@export var start_texts: Array[String] = []
 
 @onready var textbox_container: MarginContainer = $TextboxContainer
 @onready var start_symbol: Label = $TextboxContainer/MarginContainer/HBoxContainer/Start
@@ -29,8 +24,9 @@ var current_text := ""
 
 func _ready() -> void:
 
+	add_to_group("textbox")
 	hide_textbox()
-	text_queue = START_TEXTS.duplicate()
+	text_queue = start_texts.duplicate()
 	_show_next_text()
 
 
@@ -116,3 +112,6 @@ func _on_text_finished() -> void:
 	end_symbol.text = "v"
 	current_state = State.FINISHED
 	textbox_finished.emit()
+
+func is_busy() -> bool:
+	return current_state != State.READY

@@ -1,30 +1,21 @@
-extends Node2D
+extends "res://scripts/interactable.gd"
 
-@export var next_room_path: String = "res://scenes/room_2.tscn"
+@export_file("*.tscn") var next_room_path := "res://scenes/room_2.tscn"
+@export var required_item := "room_key"
+@export var locked_text := "The door is locked. I need a key."
+var transitioning := false
 
-var player_inside := false
-var player_ref: CharacterBody2D = null
+func get_prompt() -> String:
+	return "[E] Open"
 
-@onready var textbox = get_node("/root/Game/Textbox")
-
-
-func _process(_delta):
-	if player_inside and Input.is_action_just_pressed("interact"):
-		if GameState.has_key:
-			get_tree().change_scene_to_file(next_room_path)
-		else:
-			textbox.add_text("The door is locked.")
-
-
-func _on_area_2d_body_entered(body):
-	if body is CharacterBody2D:
-		player_inside = true
-		player_ref = body
-		player_ref.show_interact_prompt("[E] Open")
-
-
-func _on_area_2d_body_exited(body):
-	if body == player_ref:
-		player_ref.hide_interact_prompt()
-		player_inside = false
-		player_ref = null
+func interact(_player: CharacterBody2D) -> void:
+	if transitioning:
+		return
+	if not required_item.is_empty() and not GameState.has_item(required_item):
+		say(locked_text)
+		return
+	transitioning = true
+	var result := get_tree().change_scene_to_file(next_room_path)
+	if result != OK:
+		transitioning = false
+		say("I cannot go there yet.")

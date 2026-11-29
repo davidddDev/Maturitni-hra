@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="Game"
-run/main_scene="uid://cufci385o641h"
+run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GameState="*uid://bhul3nwbdghat"
+GameState="*res://GameState.gd"
 
 [display]
 

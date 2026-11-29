@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://ew7yqbmtkth6" path="res://assets/sprites/left6.png" id="7_fjrip"]
 [ext_resource type="Texture2D" uid="uid://ch7fbwhprqdik" path="res://assets/sprites/left5.png" id="7_smehm"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/pngtree-black-gradient-radial-gradient-png-image_2274808.jpg" id="light_tex"]
+[ext_resource type="FontFile" path="res://assets/Born2bSportyV2.ttf" id="font"]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_f1ej7"]
 animations = [{
 "frames": [{
@@ -28,7 +31,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_d2wvv")
 }],
-"loop": false,
+"loop": true,
 "name": &"walk",
 "speed": 6.0
 }, {
@@ -39,7 +42,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_d2wvv")
 }],
-"loop": false,
+"loop": true,
 "name": &"walk_s",
 "speed": 4.0
 }, {
@@ -50,7 +53,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("7_3v2ag")
 }],
-"loop": false,
+"loop": true,
 "name": &"walk_w",
 "speed": 4.0
 }]
@@ -70,3 +73,30 @@ animation = &"walk_s"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=752329200]
 position = Vector2(14, 29)
 shape = SubResource("RectangleShape2D_ur7pv")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1680042845]
+visible = false
+energy = 1.5
+texture = ExtResource("light_tex")
+texture_scale = 6.5
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2004176513]
+position = Vector2(52, -538)
+scale = Vector2(2, 2)
+offset = Vector2(0, 100)
+zoom = Vector2(1.2, 1.2)
+limit_left = -1000
+limit_right = 1000
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1496849279]
+offset_left = 176.0
+offset_top = -318.0
+offset_right = 289.0
+offset_bottom = -198.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 54
+text = "[E]"
+light_mask = 0
+

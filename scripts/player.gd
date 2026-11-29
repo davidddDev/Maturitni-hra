@@ -1,67 +1,56 @@
 extends CharacterBody2D
 
-const SPEED = 350.0
-
+@export var speed := 290.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var light: PointLight2D = $PointLight2D
 @onready var interact_label: Label = $InteractLabel
-
-var light_on := false
-var flashlight_blocked := false
-
+var target
 
 func _ready() -> void:
-	light.visible = false
+	light.visible = GameState.flashlight_on
 	interact_label.hide()
-
+	$Camera2D.reset_smoothing()
 
 func _physics_process(_delta: float) -> void:
-	var direction := Vector2(
-		Input.get_axis("move_left", "move_right"),
-		Input.get_axis("move_up", "move_down")
-	).normalized()
-
-	velocity = direction * SPEED
-
+	var direction := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down")).normalized()
+	if dialogue_open():
+		direction = Vector2.ZERO
+	velocity = direction * speed
 	if direction != Vector2.ZERO:
 		if abs(direction.y) > abs(direction.x):
-			if direction.y > 0:
-				animated_sprite.play("walk_s")
-			else:
-				animated_sprite.play("walk_w")
+			animated_sprite.flip_h = false
+			animated_sprite.play("walk_s" if direction.y > 0 else "walk_w")
 		else:
-			animated_sprite.play("walk")
 			animated_sprite.flip_h = direction.x < 0
-
+			animated_sprite.play("walk")
+	else:
+		animated_sprite.pause()
+		animated_sprite.frame = 0
 	move_and_slide()
 
+func dialogue_open() -> bool:
+	var textbox = get_tree().get_first_node_in_group("textbox")
+	return is_instance_valid(textbox) and textbox.is_busy()
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("light"):
-		if flashlight_blocked:
-			turn_flashlight_off()
-			return
-
-		light_on = !light_on
-		light.visible = light_on
-
-
-func show_interact_prompt(text: String = "[E]") -> void:
-	interact_label.text = text
-	interact_label.show()
-
-
-func hide_interact_prompt() -> void:
-	interact_label.hide()
-
-
-func turn_flashlight_off() -> void:
-	light_on = false
-	light.visible = false
-
-
-func set_flashlight_blocked(blocked: bool) -> void:
-	flashlight_blocked = blocked
-
-	if flashlight_blocked:
-		turn_flashlight_off()
+		GameState.flashlight_on = not GameState.flashlight_on
+		light.visible = GameState.flashlight_on
+	if dialogue_open():
+		interact_label.hide()
+		return
+	target = null
+	var best: float = INF
+	for object in get_tree().get_nodes_in_group("interactables"):
+		if object.can_interact(self):
+			var distance: float = global_position.distance_squared_to(object.interaction_position())
+			if distance < best:
+				best = distance
+				target = object
+	if is_instance_valid(target):
+		interact_label.text = target.get_prompt()
+		interact_label.show()
+		if Input.is_action_just_pressed("interact"):
+			target.interact(self)
+	else:
+		interact_label.hide()

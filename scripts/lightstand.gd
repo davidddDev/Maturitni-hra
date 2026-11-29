@@ -1,56 +1,21 @@
-extends Node2D
-
-@onready var light: PointLight2D = $PointLight2D
-@onready var sprite: Sprite2D = $Sprite2D
-
+extends "res://scripts/interactable.gd"
 @export var unlit_texture: Texture2D
 @export var lit_texture: Texture2D
-
-var player_inside := false
-var body_player: CharacterBody2D = null
-
-var turned_on := false:
-	set(value):
-		turned_on = value
-		light.visible = turned_on
-		sprite.texture = lit_texture if turned_on else unlit_texture
-
-		if body_player:
-			body_player.set_flashlight_blocked(turned_on)
-
+@onready var light: PointLight2D = $PointLight2D
+@onready var sprite: Sprite2D = $Sprite2D
+var turned_on := false
 
 func _ready() -> void:
-	turned_on = false
+	super._ready()
+	update_light()
 
+func update_light() -> void:
+	light.visible = turned_on
+	sprite.texture = lit_texture if turned_on else unlit_texture
 
-func _process(_delta: float) -> void:
-	if player_inside and Input.is_action_just_pressed("interact"):
-		turned_on = !turned_on
+func get_prompt() -> String:
+	return "[E] Turn off" if turned_on else "[E] Turn on"
 
-		if body_player:
-			if turned_on:
-				body_player.show_interact_prompt("[E] Turn off")
-			else:
-				body_player.show_interact_prompt("[E] Turn on")
-
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		player_inside = true
-		body_player = body
-
-		body_player.set_flashlight_blocked(turned_on)
-
-		if turned_on:
-			body_player.show_interact_prompt("[E] Turn off")
-		else:
-			body_player.show_interact_prompt("[E] Turn on")
-
-
-func _on_area_2d_body_exited(body: Node2D) -> void:
-	if body == body_player:
-		body_player.set_flashlight_blocked(false)
-		body_player.hide_interact_prompt()
-
-		player_inside = false
-		body_player = null
+func interact(_player: CharacterBody2D) -> void:
+	turned_on = not turned_on
+	update_light()
