@@ -1,6 +1,6 @@
 extends "res://scripts/interactable.gd"
 @export var item_id := "maintenance_key"
-@export var pickup_text := "A maintenance key. Someone left it here."
+@export var pickup_text := "Maintenance key."
 
 func _ready() -> void:
 	super._ready()

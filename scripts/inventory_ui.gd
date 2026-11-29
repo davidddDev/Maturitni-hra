@@ -9,4 +9,5 @@ func refresh() -> void:
 	var names: PackedStringArray = []
 	for id in GameState.inventory:
 		names.append(GameState.item_name(id))
-	items.text = "INVENTORY  /  " + ("Empty" if names.is_empty() else "  |  ".join(names))
+	$Panel.visible = not names.is_empty()
+	items.text = "  |  ".join(names)

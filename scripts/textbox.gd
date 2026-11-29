@@ -26,7 +26,10 @@ func _ready() -> void:
 
 	add_to_group("textbox")
 	hide_textbox()
-	text_queue = start_texts.duplicate()
+	var scene_name: String = get_parent().scene_file_path
+	if not GameState.flags.has(scene_name):
+		GameState.flags[scene_name] = true
+		text_queue = start_texts.duplicate()
 	_show_next_text()
 
 

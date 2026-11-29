@@ -2,7 +2,7 @@ extends CanvasLayer
 
 signal textbox_finished
 
-var START_TEXTS: Array[String] = ["The maintenance door opens.", "Something is waiting upstairs.", "End of prototype. Thank you for playing."]
+var START_TEXTS: Array[String] = ["End of demo."]
 
 @onready var textbox_container: MarginContainer = $TextboxContainer
 @onready var start_symbol: Label = $TextboxContainer/MarginContainer/HBoxContainer/Start

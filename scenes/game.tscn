@@ -1,227 +1,124 @@
 [gd_scene format=3 uid="uid://cufci385o641h"]
-
-[ext_resource type="Script" uid="uid://bfjemcni0lw7" path="res://scripts/textbox.gd" id="1_gee14"]
-[ext_resource type="Texture2D" uid="uid://jloh5i6egv4i" path="res://assets/backgrounds/room_2.jpg" id="1_iywne"]
-[ext_resource type="FontFile" uid="uid://cpgokp2u0tlpc" path="res://assets/Born2bSportyV2.ttf" id="1_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="Texture2D" uid="uid://cngbxdw4iqptt" path="res://assets/sprites/pngtree-black-gradient-radial-gradient-png-image_2274808.jpg" id="3_lnu2h"]
-[ext_resource type="Script" uid="uid://do0ha67kmoyn2" path="res://scripts/lightstand.gd" id="4_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://tyye2hxnjnr1" path="res://assets/objects/candle_holder_unlit.png" id="5_p57ef"]
-[ext_resource type="Texture2D" uid="uid://gtn7pofytwj6" path="res://assets/objects/candle_holder_lit.png" id="6_p57ef"]
-[ext_resource type="Texture2D" uid="uid://cs7njxyl75uh3" path="res://assets/objects/bird_painting.png" id="9_0tnpc"]
-[ext_resource type="Script" uid="uid://n4a1432rhh0c" path="res://scripts/bird_painting.gd" id="9_vtaks"]
-[ext_resource type="Script" uid="uid://dlu6ff8qqd478" path="res://scripts/plant.gd" id="11_dinhu"]
-[ext_resource type="Texture2D" uid="uid://cdq31ubaacydv" path="res://assets/objects/plant_1.png" id="11_kvpfn"]
-[ext_resource type="Script" uid="uid://b5m7n3coc77np" path="res://scripts/cabinet.gd" id="13_trtic"]
-[ext_resource type="Texture2D" uid="uid://ypn3ft7qbyfw" path="res://assets/objects/cabinet_new.png" id="14_ir15t"]
-[ext_resource type="Script" uid="uid://u1tr5j8wlcvx" path="res://scripts/door.gd" id="15_ca42v"]
-[ext_resource type="Texture2D" uid="uid://dpfyrouul3ggu" path="res://assets/objects/door_new.png" id="16_rysoc"]
-
-[ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox_scene"]
-[ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory_scene"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yqjtg"]
-distance = -12.230766
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lnu2h"]
-distance = -85.692314
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lbhrr"]
-distance = -2.4615388
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iywne"]
-distance = 1.384613
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_gee14"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_0tnpc"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtaks"]
-size = Vector2(18.923077, 11.866668)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_dinhu"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca42v"]
-size = Vector2(29.2, 39.6738)
-
-[sub_resource type="RectangleShape2D" id="area_BirdPainting"]
-size = Vector2(100, 180)
-
-[sub_resource type="RectangleShape2D" id="area_Plant"]
-size = Vector2(110, 180)
-
-[sub_resource type="RectangleShape2D" id="area_Cabinet"]
-size = Vector2(180, 200)
-
-[sub_resource type="RectangleShape2D" id="area_Door"]
-size = Vector2(150, 200)
-
-[sub_resource type="RectangleShape2D" id="area_Lightstand2"]
-size = Vector2(140, 200)
-
-[node name="Game" type="Node2D" unique_id=1584846]
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1832922367]
-offset_left = -1920.0
-offset_top = -1440.0
-offset_right = 3080.0
-offset_bottom = 1560.0
-color = Color(0, 0, 0, 1)
-
-[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=648413521]
-layer = 100
-
-[node name="FadeRect" type="ColorRect" parent="FadeLayer" unique_id=1800643991]
-modulate = Color(0, 0, 0, 0)
-z_index = -1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1900.0
-offset_top = -1500.0
-offset_right = 1180.0
-offset_bottom = 420.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
-
-[node name="Textbox" parent="." instance=ExtResource("textbox_scene")]
-start_texts = Array[String](["Where am I? I don't remember coming here.", "WASD to move. F for flashlight. E to interact.", "SPACE to continue. Find a way out."])
-
-[node name="Inventory" parent="." instance=ExtResource("inventory_scene")]
-
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=405690250]
-color = Color(0.09, 0.085, 0.075, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=345064467]
-texture = ExtResource("1_iywne")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1441564024]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2018091788]
-position = Vector2(-17.000002, 257)
-scale = Vector2(13, 13)
-shape = SubResource("WorldBoundaryShape2D_yqjtg")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=954324823]
-position = Vector2(-170, 5)
-rotation = -1.5707964
-scale = Vector2(13, 13)
-shape = SubResource("WorldBoundaryShape2D_lnu2h")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1530448574]
-position = Vector2(-23, 89.00001)
-rotation = 3.1415927
-scale = Vector2(13, 13)
-shape = SubResource("WorldBoundaryShape2D_lbhrr")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=457075530]
-position = Vector2(-964, 125)
-rotation = 1.5707964
-scale = Vector2(13, 13)
-shape = SubResource("WorldBoundaryShape2D_iywne")
-
-[node name="player" parent="." unique_id=1272242457 instance=ExtResource("1_uwrxv")]
-z_index = 10
-position = Vector2(-26, 269)
-
-[node name="Interactables" type="Node2D" parent="." unique_id=1026146217]
-
-[node name="Lightstand2" type="Node2D" parent="Interactables" unique_id=679253181]
-z_index = 1
-position = Vector2(1446, 2)
-script = ExtResource("4_lbhrr")
-unlit_texture = ExtResource("5_p57ef")
-lit_texture = ExtResource("6_p57ef")
-
-[node name="Sprite2D" type="Sprite2D" parent="Interactables/Lightstand2" unique_id=2092186845]
-position = Vector2(-713.3456, 110.28998)
-scale = Vector2(0.54964, 0.5727592)
-texture = ExtResource("5_p57ef")
-
-[node name="PointLight2D" type="PointLight2D" parent="Interactables/Lightstand2" unique_id=946229577]
-visible = false
-position = Vector2(-613, 124)
-scale = Vector2(0.3, 0.3)
-energy = 1.5
-texture = ExtResource("3_lnu2h")
-texture_scale = 10.0
-
-[node name="Area2D" type="Area2D" parent="Interactables/Lightstand2" unique_id=1541368943]
-position = Vector2(-80.34558, 0.28997803)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Lightstand2/Area2D" unique_id=1127329396]
-position = Vector2(-630.654, 297.710)
-shape = SubResource("area_Lightstand2")
-
-[node name="BirdPainting" type="Node2D" parent="Interactables" unique_id=1453468508]
-z_index = 1
-position = Vector2(831, -14)
-script = ExtResource("9_vtaks")
-
-[node name="Sprite2D" type="Sprite2D" parent="Interactables/BirdPainting" unique_id=1404407677]
-position = Vector2(-443, 93)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("9_0tnpc")
-
-[node name="Area2D" type="Area2D" parent="Interactables/BirdPainting" unique_id=450399176]
-position = Vector2(-434.34558, -19.710022)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/BirdPainting/Area2D" unique_id=1050713575]
-position = Vector2(13.346, 333.710)
-shape = SubResource("area_BirdPainting")
-
-[node name="Plant" type="Node2D" parent="Interactables" unique_id=712855015]
-z_index = 1
-position = Vector2(813, -165)
-script = ExtResource("11_dinhu")
-
-[node name="Sprite2D" type="Sprite2D" parent="Interactables/Plant" unique_id=1189489641]
-position = Vector2(-519.5, 593)
-scale = Vector2(0.35, 0.346)
-texture = ExtResource("11_kvpfn")
-
-[node name="Area2D" type="Area2D" parent="Interactables/Plant" unique_id=1712875483]
-position = Vector2(58.000122, 451)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Plant/Area2D" unique_id=1643850825]
-position = Vector2(-581.000, 54.000)
-shape = SubResource("area_Plant")
-
-[node name="Cabinet" type="Node2D" parent="Interactables" unique_id=1939589375]
-z_index = 1
-position = Vector2(813, -165)
-script = ExtResource("13_trtic")
-
-[node name="Sprite2D" type="Sprite2D" parent="Interactables/Cabinet" unique_id=513953913]
-position = Vector2(-229.58862, 648.51196)
-rotation = 0.0017453292
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("14_ir15t")
-
-[node name="Area2D" type="Area2D" parent="Interactables/Cabinet" unique_id=2114676047]
-position = Vector2(-839.5886, 410.51196)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Cabinet/Area2D" unique_id=692034791]
-position = Vector2(-648.411, 54.488)
-shape = SubResource("area_Cabinet")
-
-[node name="Door" type="Node2D" parent="Interactables" unique_id=1344501767]
-z_index = 1
-position = Vector2(813, -165)
-script = ExtResource("15_ca42v")
-
-[node name="Sprite2D" type="Sprite2D" parent="Interactables/Door" unique_id=357962330]
-position = Vector2(-797.24725, 217.33975)
-rotation = 0.0017453292
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("16_rysoc")
-
-[node name="Area2D" type="Area2D" parent="Interactables/Door" unique_id=597309835]
-position = Vector2(-1407.2473, -20.660278)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Door/Area2D" unique_id=1924646682]
-position = Vector2(594.247, 485.660)
-shape = SubResource("area_Door")
-
+[ext_resource type="Texture2D" path="res://assets/backgrounds/apartment.jpg" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox"]
+[ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory"]
+[ext_resource type="Texture2D" path="res://assets/objects/light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/objects/ceiling_lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/objects/apartment_door.png" id="door_tex"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="door"]
+[ext_resource type="Script" path="res://scripts/inspect.gd" id="inspect"]
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="pickup"]
+[ext_resource type="Script" path="res://scripts/flicker.gd" id="flicker"]
+[ext_resource type="FontFile" path="res://assets/Born2bSportyV2.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/objects/plant_1_trim.png" id="plant_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/bird_painting_trim.png" id="painting_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/low_cabinet.png" id="cab"]
+[ext_resource type="Script" path="res://scripts/plant.gd" id="plant"]
+[ext_resource type="Script" path="res://scripts/cabinet.gd" id="cabinet"]
+[ext_resource type="Script" path="res://scripts/bird_painting.gd" id="painting"]
+[ext_resource type="Script" path="res://scripts/wall_switch.gd" id="switch"]
+[ext_resource type="Texture2D" path="res://assets/objects/wall_switch.png" id="switch_tex"]
+[sub_resource type="RectangleShape2D" id="horizontal"]
+size = Vector2(1920, 32)
+[sub_resource type="RectangleShape2D" id="vertical"]
+size = Vector2(32, 400)
+[sub_resource type="RectangleShape2D" id="interaction"]
+size = Vector2(190, 155)
+[sub_resource type="RectangleShape2D" id="furniture"]
+size = Vector2(210, 42)
+[sub_resource type="RectangleShape2D" id="footprint_Cabinet"]
+size = Vector2(210, 42)
+[sub_resource type="RectangleShape2D" id="footprint_Plant"]
+size = Vector2(90, 35)
+[node name="Apartment" type="Node2D"]
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.32, 0.33, 0.30, 1)
+[node name="Bounds" type="StaticBody2D" parent="."]
+[node name="Back" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, 190)
+shape = SubResource("horizontal")
+[node name="Front" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, 515)
+shape = SubResource("horizontal")
+[node name="Left" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-922, 350)
+shape = SubResource("vertical")
+[node name="Right" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(922, 350)
+shape = SubResource("vertical")
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+[node name="player" parent="World" instance=ExtResource("player")]
+position = Vector2(-550, 350)
+[node name="Textbox" parent="." instance=ExtResource("textbox")]
+start_texts = Array[String](["Where am I?"])
+[node name="Inventory" parent="." instance=ExtResource("inventory")]
+[node name="Lamp" type="Node2D" parent="."]
+position = Vector2(0, -360)
+[node name="Sprite2D" type="Sprite2D" parent="Lamp"]
+texture = ExtResource("lamp")
+[node name="Light" type="PointLight2D" parent="Lamp"]
+position = Vector2(0, 210)
+texture = ExtResource("light")
+texture_scale = 5.8
+energy = 1.15
+[node name="Door" type="Node2D" parent="World"]
+position = Vector2(690, 205)
+script = ExtResource("door")
+[node name="Sprite2D" type="Sprite2D" parent="World/Door"]
+position = Vector2(0, -225)
+texture = ExtResource("door_tex")
+[node name="Area2D" type="Area2D" parent="World/Door"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Door/Area2D"]
+shape = SubResource("interaction")
+[node name="Plant" type="Node2D" parent="World"]
+position = Vector2(300, 260)
+script = ExtResource("plant")
+[node name="Sprite2D" type="Sprite2D" parent="World/Plant"]
+position = Vector2(0, -90)
+texture = ExtResource("plant_tex")
+[node name="Area2D" type="Area2D" parent="World/Plant"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Plant/Area2D"]
+shape = SubResource("interaction")
+[node name="Cabinet" type="Node2D" parent="World"]
+position = Vector2(-430, 255)
+script = ExtResource("cabinet")
+[node name="Sprite2D" type="Sprite2D" parent="World/Cabinet"]
+position = Vector2(0, -115)
+texture = ExtResource("cab")
+[node name="Area2D" type="Area2D" parent="World/Cabinet"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cabinet/Area2D"]
+shape = SubResource("interaction")
+[node name="Painting" type="Node2D" parent="World"]
+position = Vector2(-40, 200)
+script = ExtResource("painting")
+[node name="Sprite2D" type="Sprite2D" parent="World/Painting"]
+position = Vector2(0, -250)
+texture = ExtResource("painting_tex")
+[node name="Area2D" type="Area2D" parent="World/Painting"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Painting/Area2D"]
+shape = SubResource("interaction")
+[node name="Solid" type="StaticBody2D" parent="World/Cabinet"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cabinet/Solid"]
+shape = SubResource("footprint_Cabinet")
+[node name="Solid" type="StaticBody2D" parent="World/Plant"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Plant/Solid"]
+shape = SubResource("footprint_Plant")
+[node name="Switch" type="Node2D" parent="World"]
+position = Vector2(480, 205)
+script = ExtResource("switch")
+light_path = NodePath("../../Lamp/Light")
+[node name="Sprite2D" type="Sprite2D" parent="World/Switch"]
+position = Vector2(0, -190)
+texture = ExtResource("switch_tex")
+[node name="Area2D" type="Area2D" parent="World/Switch"]
+position = Vector2(0, 55)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Switch/Area2D"]
+shape = SubResource("interaction")

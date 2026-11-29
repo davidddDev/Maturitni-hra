@@ -1,94 +1,128 @@
 [gd_scene format=3 uid="uid://mvof7r2wqbgg"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/room_maybe.jpg" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/corridor.jpg" id="bg"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox"]
 [ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory"]
-[ext_resource type="Texture2D" path="res://assets/objects/door_cropped.png" id="door_tex"]
-[ext_resource type="Texture2D" path="res://assets/objects/maintenance_key.png" id="key_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/objects/ceiling_lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/objects/apartment_door.png" id="door_tex"]
 [ext_resource type="Script" path="res://scripts/door.gd" id="door"]
-[ext_resource type="Script" path="res://scripts/pickup.gd" id="pickup"]
 [ext_resource type="Script" path="res://scripts/inspect.gd" id="inspect"]
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="pickup"]
+[ext_resource type="Script" path="res://scripts/flicker.gd" id="flicker"]
 [ext_resource type="FontFile" path="res://assets/Born2bSportyV2.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/objects/low_cabinet.png" id="cab"]
+[ext_resource type="Texture2D" path="res://assets/objects/radiator.png" id="rad"]
+[ext_resource type="Texture2D" path="res://assets/objects/maintenance_key.png" id="key"]
 [sub_resource type="RectangleShape2D" id="horizontal"]
-size = Vector2(2000, 30)
+size = Vector2(1920, 32)
 [sub_resource type="RectangleShape2D" id="vertical"]
-size = Vector2(30, 1000)
-[sub_resource type="RectangleShape2D" id="interact"]
-size = Vector2(220, 240)
+size = Vector2(32, 400)
+[sub_resource type="RectangleShape2D" id="interaction"]
+size = Vector2(190, 155)
+[sub_resource type="RectangleShape2D" id="furniture"]
+size = Vector2(210, 42)
+[sub_resource type="RectangleShape2D" id="footprint_Cabinet"]
+size = Vector2(210, 42)
 [node name="Corridor" type="Node2D"]
 [node name="Background" type="Sprite2D" parent="."]
 texture = ExtResource("bg")
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.14, 0.13, 0.115, 1)
+color = Color(0.32, 0.33, 0.30, 1)
 [node name="Bounds" type="StaticBody2D" parent="."]
-[node name="Top" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(0, 125)
+[node name="Back" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, 190)
 shape = SubResource("horizontal")
-[node name="Bottom" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(0, 520)
+[node name="Front" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, 515)
 shape = SubResource("horizontal")
 [node name="Left" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(-960, 0)
+position = Vector2(-922, 350)
 shape = SubResource("vertical")
 [node name="Right" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(960, 0)
+position = Vector2(922, 350)
 shape = SubResource("vertical")
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+[node name="player" parent="World" instance=ExtResource("player")]
+position = Vector2(-690, 330)
 [node name="Textbox" parent="." instance=ExtResource("textbox")]
-start_texts = Array[String](["A corridor. Why is it so quiet?", "There must be another way out."])
+start_texts = Array[String]([])
 [node name="Inventory" parent="." instance=ExtResource("inventory")]
-[node name="player" parent="." instance=ExtResource("player")]
-position = Vector2(-690, 300)
-z_index = 10
-[node name="ExitDoor" type="Node2D" parent="."]
-position = Vector2(690, 0)
+[node name="LampLeft" type="Node2D" parent="."]
+position = Vector2(-550, -360)
+[node name="Sprite2D" type="Sprite2D" parent="LampLeft"]
+texture = ExtResource("lamp")
+[node name="Light" type="PointLight2D" parent="LampLeft"]
+position = Vector2(0, 210)
+texture = ExtResource("light")
+texture_scale = 5.8
+energy = 1.15
+[node name="LampRight" type="Node2D" parent="."]
+position = Vector2(550, -360)
+[node name="Sprite2D" type="Sprite2D" parent="LampRight"]
+texture = ExtResource("lamp")
+[node name="Light" type="PointLight2D" parent="LampRight"]
+position = Vector2(0, 210)
+texture = ExtResource("light")
+texture_scale = 5.8
+energy = 1.15
+script = ExtResource("flicker")
+[node name="ApartmentDoor" type="Node2D" parent="World"]
+position = Vector2(-700, 205)
+script = ExtResource("door")
+required_item = ""
+next_room_path = "res://scenes/game.tscn"
+arrival_position = Vector2(690, 350)
+[node name="Sprite2D" type="Sprite2D" parent="World/ApartmentDoor"]
+position = Vector2(0, -225)
+texture = ExtResource("door_tex")
+[node name="Area2D" type="Area2D" parent="World/ApartmentDoor"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ApartmentDoor/Area2D"]
+shape = SubResource("interaction")
+[node name="ExitDoor" type="Node2D" parent="World"]
+position = Vector2(700, 205)
 script = ExtResource("door")
 required_item = "maintenance_key"
-locked_text = "Maintenance. Locked. A different key is needed."
-next_room_path = "res://scenes/demo_end.tscn"
-[node name="Sprite2D" type="Sprite2D" parent="ExitDoor"]
-position = Vector2(0, -30)
-scale = Vector2(0.8, 0.8)
+locked_text = "Locked."
+next_room_path = "res://scenes/maintenance.tscn"
+[node name="Sprite2D" type="Sprite2D" parent="World/ExitDoor"]
+position = Vector2(0, -225)
 texture = ExtResource("door_tex")
-[node name="Sign" type="Label" parent="ExitDoor"]
-offset_left = -115.0
-offset_right = 115.0
-offset_top = -325.0
+[node name="Area2D" type="Area2D" parent="World/ExitDoor"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ExitDoor/Area2D"]
+shape = SubResource("interaction")
+[node name="MaintenanceSign" type="Label" parent="."]
+offset_left = 550.0
+offset_top = -300.0
+offset_right = 850.0
+offset_bottom = -255.0
 horizontal_alignment = 1
 theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 38
+theme_override_font_sizes/font_size = 32
 text = "MAINTENANCE"
-[node name="Area2D" type="Area2D" parent="ExitDoor"]
-position = Vector2(0, 300)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor/Area2D"]
-shape = SubResource("interact")
-[node name="Notice" type="Node2D" parent="."]
-position = Vector2(-400, 0)
-script = ExtResource("inspect")
-message = "All residents must remain inside after midnight. The date has been scratched out."
-[node name="Paper" type="ColorRect" parent="Notice"]
-offset_left = -65.0
-offset_top = -110.0
-offset_right = 65.0
-offset_bottom = 65.0
-color = Color(0.65, 0.60, 0.48, 1)
-mouse_filter = 2
-[node name="Text" type="Label" parent="Notice"]
-offset_left = -60.0
-offset_top = -95.0
-offset_right = 60.0
-theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 27
-text = "NOTICE"
-horizontal_alignment = 1
-[node name="Area2D" type="Area2D" parent="Notice"]
-position = Vector2(0, 300)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Notice/Area2D"]
-shape = SubResource("interact")
-[node name="MaintenanceKey" type="Node2D" parent="."]
-position = Vector2(120, 340)
+[node name="Cabinet" type="Node2D" parent="World"]
+position = Vector2(-130, 250)
+[node name="Sprite2D" type="Sprite2D" parent="World/Cabinet"]
+position = Vector2(0, -115)
+texture = ExtResource("cab")
+[node name="MaintenanceKey" type="Node2D" parent="World"]
+position = Vector2(-130, 270)
 script = ExtResource("pickup")
-[node name="Sprite2D" type="Sprite2D" parent="MaintenanceKey"]
-texture = ExtResource("key_tex")
-[node name="Area2D" type="Area2D" parent="MaintenanceKey"]
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MaintenanceKey/Area2D"]
-shape = SubResource("interact")
+[node name="Sprite2D" type="Sprite2D" parent="World/MaintenanceKey"]
+position = Vector2(0, -250)
+texture = ExtResource("key")
+[node name="Area2D" type="Area2D" parent="World/MaintenanceKey"]
+position = Vector2(0, 64)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MaintenanceKey/Area2D"]
+shape = SubResource("interaction")
+[node name="Radiator" type="Node2D" parent="World"]
+position = Vector2(340, 200)
+[node name="Sprite2D" type="Sprite2D" parent="World/Radiator"]
+position = Vector2(0, -110)
+texture = ExtResource("rad")
+[node name="Solid" type="StaticBody2D" parent="World/Cabinet"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cabinet/Solid"]
+shape = SubResource("footprint_Cabinet")

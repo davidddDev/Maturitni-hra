@@ -21,3 +21,6 @@ func remove_item(id: String) -> void:
 
 func item_name(id: String) -> String:
 	return str(ITEM_NAMES.get(id, id))
+
+var spawn_pending := false
+var spawn_position := Vector2.ZERO
