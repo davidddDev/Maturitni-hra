@@ -1,6 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/room_2.jpg" id="bg"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/maint_details.png" id="maint_details"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox"]
 [ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory"]
@@ -34,6 +35,12 @@ scale = Vector2(1, 0.91133)
 region_enabled = true
 region_rect = Rect2(0, 46, 1920, 812)
 modulate = Color(1.08, 1.10, 1.08, 1)
+[node name="DetailOverlay" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -170)
+texture = ExtResource("maint_details")
+modulate = Color(1, 1, 1, 0.75)
+
 [node name="Floor" type="Sprite2D" parent="."]
 z_index = -2
 position = Vector2(0, 370)
@@ -43,7 +50,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1920, 120)
 modulate = Color(1.05, 1.06, 1.03, 1)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.075, 0.080, 0.085, 1)
+color = Color(0.043, 0.044, 0.048, 1)
 [node name="Bounds" type="StaticBody2D" parent="."]
 [node name="Back" type="CollisionShape2D" parent="Bounds"]
 position = Vector2(0, 190)
@@ -71,8 +78,8 @@ texture = ExtResource("lamp")
 [node name="Light" type="PointLight2D" parent="Lamp"]
 position = Vector2(0, 480)
 texture = ExtResource("light")
-texture_scale = 1.0
-energy = 1.65
+texture_scale = 1.06
+energy = 1.38
 color = Color(0.97, 0.93, 0.79, 1)
 script = ExtResource("flicker")
 [node name="TubeGlow" type="Sprite2D" parent="Lamp/Light"]
@@ -134,3 +141,16 @@ theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.19, 0.16, 0.10, 1)
 text = "HIGH VOLTAGE"
+
+[node name="ConduitLower" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(390, 75, 460, 75, 460, 160, 790, 160)
+width = 7.0
+default_color = Color(0.23, 0.20, 0.16, 1)
+antialiased = true
+
+[node name="ServicePlate" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(460, 75)
+color = Color(0.26, 0.27, 0.23, 1)
+polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)

@@ -2,7 +2,7 @@ extends "res://scripts/interactable.gd"
 
 var text_index := 0
 var inspect_texts: Array[String] = [
-	"A drawing of birds.",
+	"A painting of a landscape.",
 	"Signed M.",
 	"No date."
 ]

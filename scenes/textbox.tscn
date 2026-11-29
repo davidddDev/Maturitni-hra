@@ -33,9 +33,9 @@ custom_minimum_size = Vector2(1, 1)
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 144.0
-offset_top = 65.0
+offset_top = 52.0
 offset_right = -144.0
-offset_bottom = 255.0
+offset_bottom = 250.0
 grow_horizontal = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
@@ -49,9 +49,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 [node name="MarginContainer" type="MarginContainer" parent="TextboxContainer" unique_id=910584834]
 layout_mode = 2
 theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 12
+theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_bottom = 14
 
 [node name="HBoxContainer" type="HBoxContainer" parent="TextboxContainer/MarginContainer" unique_id=1239687334]
 layout_mode = 2
@@ -60,7 +60,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = SubResource("FontVariation_gee14")
-theme_override_font_sizes/font_size = 38
+theme_override_font_sizes/font_size = 44
 text = "*"
 
 [node name="Label" type="Label" parent="TextboxContainer/MarginContainer/HBoxContainer" unique_id=1167429377]
@@ -69,7 +69,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_fonts/font = SubResource("FontVariation_0tnpc")
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 52
 text = ""
 autowrap_mode = 3
 clip_text = false
@@ -78,5 +78,5 @@ clip_text = false
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_u5sy4")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 36
 text = "v"

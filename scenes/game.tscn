@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cufci385o641h"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/room_2.jpg" id="bg"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/apt_details.png" id="apt_details"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox"]
 [ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory"]
@@ -46,6 +47,12 @@ scale = Vector2(1.21519, 1.02778)
 region_enabled = true
 region_rect = Rect2(160, 130, 1580, 720)
 modulate = Color(1.32, 1.39, 1.36, 1)
+[node name="DetailOverlay" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -170)
+texture = ExtResource("apt_details")
+modulate = Color(1, 1, 1, 0.75)
+
 [node name="Floor" type="Sprite2D" parent="."]
 z_index = -2
 position = Vector2(0, 370)
@@ -55,7 +62,7 @@ region_enabled = true
 region_rect = Rect2(160, 0, 1600, 120)
 modulate = Color(1.05, 1.06, 1.03, 1)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.075, 0.080, 0.085, 1)
+color = Color(0.045, 0.047, 0.052, 1)
 [node name="Bounds" type="StaticBody2D" parent="."]
 [node name="Back" type="CollisionShape2D" parent="Bounds"]
 position = Vector2(0, 190)
@@ -83,8 +90,8 @@ texture = ExtResource("lamp")
 [node name="Light" type="PointLight2D" parent="Lamp"]
 position = Vector2(0, 480)
 texture = ExtResource("light")
-texture_scale = 1.0
-energy = 1.65
+texture_scale = 1.06
+energy = 1.38
 color = Color(0.97, 0.93, 0.79, 1)
 [node name="TubeGlow" type="Sprite2D" parent="Lamp/Light"]
 material = SubResource("tube_material")
@@ -182,4 +189,17 @@ z_index = -1
 points = PackedVector2Array(-255, 120, -255, 177, -204, 177, -204, 196)
 width = 4.0
 default_color = Color(0.20, 0.19, 0.17, 0.9)
+antialiased = true
+
+[node name="WindowSillShadow" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(-700, -65)
+color = Color(0.12, 0.11, 0.09, 0.42)
+polygon = PackedVector2Array(-140, 0, 140, 0, 125, 16, -125, 16)
+
+[node name="OldCable" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(-900, -405, -865, -405, -865, -115)
+width = 5.0
+default_color = Color(0.18, 0.16, 0.13, 0.8)
 antialiased = true

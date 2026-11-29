@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mvof7r2wqbgg"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/room_2.jpg" id="bg"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/apt_details.png" id="apt_details"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/textbox.tscn" id="textbox"]
 [ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="inventory"]
@@ -39,6 +40,12 @@ scale = Vector2(1, 0.91133)
 region_enabled = true
 region_rect = Rect2(0, 46, 1920, 812)
 modulate = Color(1.40, 1.44, 1.37, 1)
+[node name="DetailOverlay" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -170)
+texture = ExtResource("apt_details")
+modulate = Color(1, 1, 1, 0.75)
+
 [node name="Floor" type="Sprite2D" parent="."]
 z_index = -2
 position = Vector2(0, 370)
@@ -48,7 +55,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1920, 120)
 modulate = Color(1.05, 1.06, 1.03, 1)
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.075, 0.080, 0.085, 1)
+color = Color(0.045, 0.047, 0.052, 1)
 [node name="Bounds" type="StaticBody2D" parent="."]
 [node name="Back" type="CollisionShape2D" parent="Bounds"]
 position = Vector2(0, 190)
@@ -76,8 +83,8 @@ texture = ExtResource("lamp")
 [node name="Light" type="PointLight2D" parent="LampLeft"]
 position = Vector2(0, 480)
 texture = ExtResource("light")
-texture_scale = 1.0
-energy = 1.65
+texture_scale = 1.06
+energy = 1.38
 color = Color(0.97, 0.93, 0.79, 1)
 [node name="TubeGlow" type="Sprite2D" parent="LampLeft/Light"]
 material = SubResource("tube_material")
@@ -90,8 +97,8 @@ texture = ExtResource("lamp")
 [node name="Light" type="PointLight2D" parent="LampRight"]
 position = Vector2(0, 480)
 texture = ExtResource("light")
-texture_scale = 1.0
-energy = 1.65
+texture_scale = 1.06
+energy = 1.38
 color = Color(0.97, 0.93, 0.79, 1)
 script = ExtResource("flicker")
 react_to_player = true
@@ -205,3 +212,27 @@ text = "NOTICE"
 points = PackedVector2Array(-28, -17, 28, -17, 28, -15, -28, -15, -28, -5, 26, -5, 26, -3, -28, -3, -28, 7, 19, 7, 19, 9, -28, 9, -28, 19, 26, 19)
 width = 1.5
 default_color = Color(0.23, 0.21, 0.17, 0.6)
+
+[node name="Conduit" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(-910, -440, 910, -440)
+width = 9.0
+default_color = Color(0.22, 0.21, 0.17, 1)
+antialiased = true
+
+[node name="ConduitHighlight" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(-910, -443, 910, -443)
+width = 2.0
+default_color = Color(0.39, 0.36, 0.29, 0.65)
+antialiased = true
+
+[node name="JunctionBox" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(440, -440)
+color = Color(0.22, 0.23, 0.19, 1)
+polygon = PackedVector2Array(-22, -19, 22, -19, 22, 19, -22, 19)
+
+[node name="BoxInset" type="Polygon2D" parent="JunctionBox"]
+color = Color(0.35, 0.34, 0.28, 1)
+polygon = PackedVector2Array(-17, -14, 17, -14, 17, 14, -17, 14)
