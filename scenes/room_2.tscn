@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://mvof7r2wqbgg"]
+
+[ext_resource type="Script" uid="uid://wee2qw545txe" path="res://scenes/textbox2.gd" id="1_w0ydv"]
+[ext_resource type="FontFile" uid="uid://cpgokp2u0tlpc" path="res://assets/Born2bSportyV2.ttf" id="2_4et86"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktm03"]
+bg_color = Color(0.004024883, 0.004024883, 0.004024883, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(15.302, 15.302, 15.302, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_lsxps"]
+base_font = ExtResource("2_4et86")
+
+[sub_resource type="FontVariation" id="FontVariation_63qte"]
+base_font = ExtResource("2_4et86")
+
+[node name="Room2" type="Node2D" unique_id=756928671]
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=196244320]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -599.0
+offset_top = -635.0
+offset_right = 2481.0
+offset_bottom = 1285.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Textbox2" type="CanvasLayer" parent="." unique_id=946546531]
+layer = 200
+script = ExtResource("1_w0ydv")
+
+[node name="TextboxContainer" type="MarginContainer" parent="Textbox2" unique_id=1154056852]
+z_index = 50
+custom_minimum_size = Vector2(1, 1)
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 144.0
+offset_top = 80.0
+offset_right = -116.0
+offset_bottom = 307.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = -16
+theme_override_constants/margin_bottom = -16
+
+[node name="Panel" type="Panel" parent="Textbox2/TextboxContainer" unique_id=960191175]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ktm03")
+
+[node name="MarginContainer" type="MarginContainer" parent="Textbox2/TextboxContainer" unique_id=436744310]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Panel" type="Panel" parent="Textbox2/TextboxContainer/MarginContainer" unique_id=842364101]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Textbox2/TextboxContainer/MarginContainer" unique_id=213447652]
+layout_mode = 2
+
+[node name="Start" type="Label" parent="Textbox2/TextboxContainer/MarginContainer/HBoxContainer" unique_id=1612232224]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = SubResource("FontVariation_lsxps")
+theme_override_font_sizes/font_size = 80
+text = "*"
+
+[node name="Label" type="Label" parent="Textbox2/TextboxContainer/MarginContainer/HBoxContainer" unique_id=165979379]
+custom_minimum_size = Vector2(0.09, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_fonts/font = SubResource("FontVariation_63qte")
+theme_override_font_sizes/font_size = 80
+text = "Placeholder text! The quick brown fox jumps over "
+autowrap_mode = 3
+clip_text = true
+
+[node name="End" type="Label" parent="Textbox2/TextboxContainer/MarginContainer/HBoxContainer" unique_id=2135904490]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_4et86")
+theme_override_font_sizes/font_size = 80
+text = "v"

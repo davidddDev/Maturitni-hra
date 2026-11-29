@@ -1,0 +1,21 @@
+# Godot
+.godot/
+/android/
+
+# Builds
+/builds/
+/exports/
+*.exe
+*.pck
+*.zip
+
+# Temporary files
+*.tmp
+*.log
+
+# Export credentials
+export_credentials.cfg
+
+# Windows
+Thumbs.db
+Desktop.ini
